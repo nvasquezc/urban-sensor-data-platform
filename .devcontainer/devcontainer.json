@@ -1,0 +1,13 @@
+{
+  "name": "urban-sensor-data-platform",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postCreateCommand": "pip install --user uv && uv sync",
+  "customizations": {
+    "vscode": {
+      "extensions": ["charliermarsh.ruff", "ms-python.python", "ms-toolsai.jupyter"]
+    }
+  }
+}

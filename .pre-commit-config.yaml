@@ -1,0 +1,25 @@
+# Los controles usan las versiones fijadas en uv.lock, iguales a las de la CI.
+repos:
+  - repo: local
+    hooks:
+      - id: sin-datos-ni-secretos
+        name: sin datos crudos ni secretos
+        language: fail
+        entry: Este archivo no debe versionarse (datos crudos o credenciales).
+        files: '(\.parquet|\.pem|\.key|(^|/)\.env)$'
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types_or: [python, pyi]
+      - id: mypy
+        name: mypy
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false

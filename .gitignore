@@ -1,0 +1,29 @@
+# Secretos: nunca versionar
+.env
+*.pem
+*.key
+*-firebase-adminsdk-*.json
+
+# Datos: se regeneran y pueden contener la ubicación del nodo
+data/raw/**
+data/processed/**
+!data/**/.gitkeep
+*.parquet
+
+# Python y uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+dist/
+*.egg-info/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
