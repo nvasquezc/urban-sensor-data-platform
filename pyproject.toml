@@ -10,7 +10,9 @@ authors = [{ name = "Néstor Oswaldo Vásquez Castro" }]
 keywords = ["series temporales", "pronóstico", "calidad de datos", "PostgreSQL", "IoT", "Bogotá"]
 dependencies = [
     "pandas>=2.2",
+    "psycopg[binary]>=3.2",
     "pyarrow>=17.0",
+    "uestation",
 ]
 
 [project.urls]
@@ -50,3 +52,10 @@ packages = ["usdp"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--strict-markers --cov=usdp --cov-report=term-missing"
+
+[tool.uv.sources]
+uestation = { git = "https://github.com/nvasquezc/urban-environmental-station", subdirectory = "analysis", rev = "main" }
+
+[[tool.mypy.overrides]]
+module = "uestation.*"
+ignore_missing_imports = true
