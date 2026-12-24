@@ -23,10 +23,32 @@ observado, y con cuánta confianza se puede afirmar con los datos de un solo nod
 | Etapa | Entregable | Estado |
 |---|---|---|
 | 0 | Entorno reproducible, CI y protocolo de evaluación en borrador | listo |
-| 1 | Modelo relacional en PostgreSQL y carga con control de calidad | en curso |
-| 2 | Líneas base y validación con origen móvil | pendiente |
-| 3 | Modelos de pronóstico con intervalos de predicción | pendiente |
+| 1 | Modelo relacional en PostgreSQL y carga con control de calidad | listo |
+| 2 | Líneas base y validación con origen móvil | listo |
+| 3 | Modelos de pronóstico con intervalos de predicción | en curso |
 | 4 | API, tablero y despliegue | pendiente |
+
+## Resultados en desarrollo
+
+**El modelo reduce el error un 7.9 % frente a la mejor línea base**, con un intervalo
+de confianza del 95 % de [1.6 %, 13.5 %].
+
+| Pronóstico | MAE | Reducción lograda por el modelo (IC 95 %) |
+|---|---|---|
+| Persistencia diaria: igual que ayer a esta hora | 0.910 °C | 16.2 % [4.2, 25.5] |
+| Climatología: promedio de esa hora en los días previos | 0.828 °C | 7.9 % [1.6, 13.5] |
+| **Modelo: climatología + φ · desvío de ayer** | **0.763 °C** | — |
+
+1 359 horas en 60 días, hasta el 14 de diciembre de 2026. Cada día se pronostica solo
+con días anteriores. La persistencia de la última hora queda descartada: su MAE es de
+1.756 °C, medido sobre 1 962 horas.
+
+- **Qué aprendió.** φ = 0.37: algo más de un tercio de lo que un día se aparta de lo
+  normal pasa al siguiente.
+- **Dónde falla.** Entre las 10 y las 14 h el error de las líneas base es más de 1.5
+  veces el del resto del día.
+- **Qué falta para confirmarlo.** El conjunto de prueba sigue sin usarse. Con 60 días,
+  el intervalo puede ser algo más estrecho de lo debido.
 
 ## Los datos
 
@@ -108,6 +130,8 @@ docs/            visión, protocolo de evaluación y figuras
 ## Limitaciones
 
 - Un solo nodo y sin calibrar: los resultados describen este sensor, no la ciudad.
+- El sitio de instalación no está documentado. La media de 20.0 °C a las 6 a. m. es alta
+  para el aire libre en Bogotá: no debe leerse como temperatura exterior.
 - Unos tres meses de datos: no hay ciclo anual ni variación entre años.
 - Las interrupciones se atribuyen a cortes de energía por inferencia, no por medición.
 
