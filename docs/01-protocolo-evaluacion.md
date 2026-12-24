@@ -56,3 +56,4 @@ independientes.
 
 | Fecha | Cambio | Motivo |
 |---|---|---|
+| 2026-12-23 | Bloques de 3 días consecutivos; se reportan también 1 y 7 | Los días vecinos están correlacionados. Fijado antes de calcular el intervalo |
