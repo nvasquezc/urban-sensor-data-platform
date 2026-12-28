@@ -18,6 +18,10 @@ pronóstico de temperatura con incertidumbre declarada y evaluado contra líneas
 **¿Cuánto mejora un modelo el pronóstico de temperatura a 24 h frente a repetir lo
 observado, y con cuánta confianza se puede afirmar con los datos de un solo nodo?**
 
+## Arquitectura
+
+![Los sensores y el ESP8266 envían a Firebase; la plataforma controla la calidad, guarda en PostgreSQL, pronostica y evalúa. API y tablero, pendientes](docs/figuras/02-arquitectura.svg)
+
 ## Estado
 
 | Etapa | Entregable | Estado |
@@ -99,22 +103,6 @@ complejo puede memorizar esta serie con facilidad; demostrar que generaliza es l
    intervalo de confianza que excluye el cero.
 
 Las reglas se fijan antes de entrenar: [protocolo de evaluación](docs/01-protocolo-evaluacion.md).
-
-## Arquitectura prevista
-
-```mermaid
-flowchart LR
-    A[Estación<br/>ESP8266] --> B[(Firebase)]
-    B --> C[Parquet]
-    C --> D[Control<br/>de calidad]
-    D --> E[(PostgreSQL)]
-    E --> F[Pronóstico]
-    F --> G[API]
-    G --> H[Tablero]
-```
-
-El tramo hasta Parquet ya opera en el repositorio de la estación. El resto se
-construye aquí.
 
 ## Reproducir
 
