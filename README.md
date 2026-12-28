@@ -25,7 +25,7 @@ observado, y con cuánta confianza se puede afirmar con los datos de un solo nod
 | 0 | Entorno reproducible, CI y protocolo de evaluación en borrador | listo |
 | 1 | Modelo relacional en PostgreSQL y carga con control de calidad | listo |
 | 2 | Líneas base y validación con origen móvil | listo |
-| 3 | Modelos de pronóstico con intervalos de predicción | en curso |
+| 3 | Modelos de pronóstico con intervalos de predicción | listo |
 | 4 | API, tablero y despliegue | pendiente |
 
 ## Resultados en desarrollo
@@ -49,6 +49,20 @@ con días anteriores. La persistencia de la última hora queda descartada: su MA
   veces el del resto del día.
 - **Qué falta para confirmarlo.** El conjunto de prueba sigue sin usarse. Con 60 días,
   el intervalo puede ser algo más estrecho de lo debido.
+
+### Rangos de predicción
+
+Cada pronóstico lleva un margen calculado con los errores de días anteriores
+(predicción conforme), con un objetivo de cobertura del 95 %.
+
+| Método | Cobertura 10 a 14 h | Cobertura resto del día | Margen medio | Decisión |
+|---|---|---|---|---|
+| Un margen único | 84.0 % | 97.4 % | ±2.07 °C | rechazado |
+| **Un margen por hora** | **97.3 %** | **96.1 %** | ±2.07 °C | **aceptado** |
+
+879 horas en 40 días de desarrollo. El margen único acierta el 94.5 % en promedio y
+parece correcto, pero falla al mediodía. Con el mismo ancho medio, el margen por hora
+lo reparte donde hace falta: ±3.06 °C de 10 a 14 h y ±1.81 °C en el resto.
 
 ## Los datos
 
