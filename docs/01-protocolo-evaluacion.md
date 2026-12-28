@@ -57,3 +57,4 @@ independientes.
 | Fecha | Cambio | Motivo |
 |---|---|---|
 | 2026-12-23 | Bloques de 3 días consecutivos; se reportan también 1 y 7 | Los días vecinos están correlacionados. Fijado antes de calcular el intervalo |
+| 2026-12-27 | Rangos del 95 %: se acepta un método si su cobertura queda entre 90 % y 99 % tanto de 10 a 14 h como en el resto; si pasan ambos, gana el más angosto | Una buena cobertura promedio puede esconder fallas al mediodía. Fijado antes de calcular los rangos |
