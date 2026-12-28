@@ -13,3 +13,4 @@ versionado [SemVer](https://semver.org/lang/es/).
 - Intervalo de confianza de la destreza con remuestreo por bloques de días.
 - Prueba automática de que el modelo no usa información del futuro.
 - Rangos de predicción del 95 % por hora, con criterio de cobertura por franja.
+- API con el pronóstico del día siguiente y su rango del 95 %.
