@@ -20,7 +20,7 @@ observado, y con cuánta confianza se puede afirmar con los datos de un solo nod
 
 ## Arquitectura
 
-![Los sensores y el ESP8266 envían a Firebase; la plataforma controla la calidad, guarda en PostgreSQL, pronostica y evalúa. API y tablero, pendientes](docs/figuras/02-arquitectura.svg)
+![Los sensores y el ESP8266 envían a Firebase; la plataforma controla la calidad, guarda en PostgreSQL, pronostica y evalúa. Sirve una API y un tablero](docs/figuras/02-arquitectura.svg)
 
 ## Estado
 
@@ -30,7 +30,8 @@ observado, y con cuánta confianza se puede afirmar con los datos de un solo nod
 | 1 | Modelo relacional en PostgreSQL y carga con control de calidad | listo |
 | 2 | Líneas base y validación con origen móvil | listo |
 | 3 | Modelos de pronóstico con intervalos de predicción | listo |
-| 4 | API, tablero y despliegue | pendiente |
+| 4 | API y tablero | listo |
+| 5 | Despliegue y evaluación con el conjunto de prueba | pendiente |
 
 ## Resultados en desarrollo
 
