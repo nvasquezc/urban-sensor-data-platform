@@ -42,3 +42,20 @@ def test_avisa_si_la_base_no_responde(monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setattr(api, "leer", caida)
     assert cliente.get("/pronostico").status_code == 503
+
+
+def test_historial_coincide_con_la_evaluacion(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(api, "leer", serie)
+    respuesta = cliente.get("/historial").json()
+    horas = respuesta["horas"]
+    errores = [abs(h["modelo"] - h["real"]) for h in horas if h["modelo"] and h["real"]]
+    t = pronosticar(serie())
+    assert len(errores) == len(t)
+    assert np.mean(errores) == pytest.approx((t["modelo"] - t["real"]).abs().mean())
+    assert sum(h["dia"] == respuesta["pronostico"] for h in horas) == 24
+
+
+def test_el_tablero_carga() -> None:
+    respuesta = cliente.get("/")
+    assert respuesta.status_code == 200
+    assert "text/html" in respuesta.headers["content-type"]

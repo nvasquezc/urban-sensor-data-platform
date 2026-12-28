@@ -14,3 +14,4 @@ versionado [SemVer](https://semver.org/lang/es/).
 - Prueba automática de que el modelo no usa información del futuro.
 - Rangos de predicción del 95 % por hora, con criterio de cobertura por franja.
 - API con el pronóstico del día siguiente y su rango del 95 %.
+- Tablero interactivo: campaña completa, explorador de días y diagnóstico del modelo.
