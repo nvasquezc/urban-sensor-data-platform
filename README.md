@@ -13,6 +13,10 @@ pronóstico de temperatura con incertidumbre declarada y evaluado contra líneas
 > probabilistic forecasting evaluated against naive baselines, and deployment. Work in
 > progress; the status table states what exists today.
 
+**[Ver el tablero en vivo](https://nvasquezc.github.io/urban-sensor-data-platform/)**
+
+[![Tablero: el peor día del modelo, el 17 de noviembre, sobre todos los días de la campaña](docs/figuras/03-tablero.png)](https://nvasquezc.github.io/urban-sensor-data-platform/)
+
 ## Pregunta
 
 **¿Cuánto mejora un modelo el pronóstico de temperatura a 24 h frente a repetir lo
@@ -31,7 +35,8 @@ observado, y con cuánta confianza se puede afirmar con los datos de un solo nod
 | 2 | Líneas base y validación con origen móvil | listo |
 | 3 | Modelos de pronóstico con intervalos de predicción | listo |
 | 4 | API y tablero | listo |
-| 5 | Despliegue y evaluación con el conjunto de prueba | pendiente |
+| 5 | Tablero publicado en internet | listo |
+| 6 | Evaluación con el conjunto de prueba | pendiente |
 
 ## Resultados en desarrollo
 
@@ -117,7 +122,8 @@ uv sync
 uv run pytest
 ```
 
-Los datos crudos no se publican, porque pueden revelar la ubicación del nodo.
+Los datos crudos no se publican, porque pueden revelar la ubicación del nodo. Las medias
+horarias que usa el tablero están en [historial.json](docs/historial.json).
 
 ## Estructura
 
